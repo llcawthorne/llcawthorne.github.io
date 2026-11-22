@@ -128,7 +128,46 @@ functions, receiver types, sealed classes, and generics all used the way they're
 meant to be used and not just as vehicles for FP theory. The actor-based test
 framework, Pesticide, was a neat pattern too: you write a test once and run it
 against the domain, a local HTTP server, or a deployed instance, even if I'm not
-sure I'd adopt the library itself over something mainstream like kotest.
+sure I'd adopt the library itself over something mainstream like kotest:
+
+```kotlin
+// Acceptance tests are defined with Pesticide using domain language and human actors,
+// parameterized to run against an in-memory domain, local HTTP, or deployed servers:
+typealias ZettaiDDT = DomainDrivenTest<ZettaiActions>
+
+class SeeATodoListDDT : ZettaiDDT(allActions()) {
+
+    val frank = ToDoListOwner("Frank")
+    val bob = ToDoListOwner("Bob")
+
+    val shoppingListName = "shopping"
+    val shoppingItems = listOf("carrots", "apples", "milk")
+    val gardenListName = "gardening"
+    val gardenItems = listOf("fix fence", "mow lawn")
+
+    @DDT
+    fun `List owners can see their lists`() = ddtScenario {
+        setUp {
+            frank.`starts with a list`(shoppingListName, shoppingItems)
+            bob.`starts with a list`(gardenListName, gardenItems)
+        }.thenPlay(
+            frank.`can see #listname with #itemnames`(shoppingListName, shoppingItems),
+            bob.`can see #listname with #itemnames`(gardenListName, gardenItems)
+        )
+    }
+
+    @DDT
+    fun `Only owners can see their lists`() = ddtScenario {
+        setUp {
+            frank.`starts with a list`(shoppingListName, shoppingItems)
+            bob.`starts with a list`(gardenListName, gardenItems)
+        }.thenPlay(
+            frank.`cannot see #listname`(gardenListName),
+            bob.`cannot see #listname`(shoppingListName)
+        )
+    }
+}
+```
 
 The final third, especially the logging and JSON chapters, had a noticeably
 higher error rate than the rest of the book. Functions like `storeEvents` got

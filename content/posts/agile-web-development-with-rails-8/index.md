@@ -66,7 +66,29 @@ or just a relevant subset. System tests were occasionally flaky without retries
 though, which brought back some uncomfortable memories of flaky Selenium and Geb
 tests from my Java days. I'm a BDD fan, so RSpec being a real drop-in swap for
 Minitest mattered to me, same reason I liked Geb (Groovy) back when I was
-Groovy-curious and why I already love hspec in Haskell.
+Groovy-curious and why I already love hspec in Haskell:
+
+```ruby
+# System tests drive headless Chrome via Capybara to verify live UI workflows:
+class OrdersTest < ApplicationSystemTestCase
+  test "check routing and payment type dynamic selection" do
+    visit store_index_url
+    click_on "Add to Cart", match: :first
+    click_on "Checkout"
+
+    fill_in "Name", with: "Dave Thomas"
+    fill_in "Address", with: "123 Main Street"
+    fill_in "E-mail", with: "dave@example.com"
+
+    assert_no_field "Routing number"
+    select "Check", from: "Pay type"
+    assert_field "Routing number"
+
+    click_button "Place Order"
+    assert_text "Thank you for your order"
+  end
+end
+```
 
 The middle chapters hotwire the storefront using Turbo Streams to replace the
 cart partial in the sidebar asynchronously without requiring full page
