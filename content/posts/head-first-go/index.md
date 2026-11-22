@@ -16,9 +16,8 @@ into *Ten Brief Topics in the Appendix*, it felt like it covered all the main
 topics that needed to be covered to understand Go. It even includes coverage
 of automated testing and a couple of chapters on web apps.
 
-The early chapters move quickly past basic syntax to establish Go's core idioms:
-multiple return values, explicit pointer dereferencing, and the ever-present
-`if err != nil` pattern that defines everyday error handling in the language:
+It skips past the basics quickly and gets right into Go's core habits: multiple
+return values and the `if err != nil` checks you end up writing everywhere:
 
 ```go
 // Chapter 3 introduces functions, pointers, and Go's ubiquitous error handling:
@@ -80,9 +79,8 @@ func playList(device Player, songs []string) {
 }
 ```
 
-Rather than ending with isolated language features, the final chapters assemble
-everything into full web applications, using standard library `net/http` handlers
-along with `html/template` to parse files and inject dynamic data:
+The final chapters put everything together into real web apps using `net/http`
+handlers and `html/template`:
 
 ```go
 // Chapters 15 and 16 wrap up by building web applications using

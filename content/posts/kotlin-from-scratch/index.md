@@ -105,9 +105,9 @@ fun <T> powerSetFold(set: Set<T>): Set<Set<T>> =
 ```
 
 One thing it did get right, which I wouldn't have assumed coming from Java, is
-its package-naming advice to "join multiple words or use camelCase," which checks
-out against the official Kotlin coding conventions, since they explicitly allow
-both.
+its package-naming advice to "join multiple words or use camelCase," which
+checks out against the official Kotlin coding conventions, since they
+explicitly allow both.
 
 I skipped typing the Modeling/Simulation and Fractals chapters, since they were
 more JavaFX and more of the same mutable-state pattern, and just skimmed them on
@@ -122,8 +122,8 @@ toy problem, a knapsack problem, and multivariate equation solving, by way of
 the "weasel program" Shakespeare quote demo), then took the GitHub shortcut for
 PSO and the traveling salesman ant simulation once I'd internalized the pattern.
 PSO actually beat the GA on the Eggholder problem: it took fewer generations,
-found a solution the GA never found in multiple runs, and didn't get stuck in the
-same local optimum the GA kept falling into:
+found a solution the GA never found in multiple runs, and didn't get stuck in
+the same local optimum the GA kept falling into:
 
 ```kotlin
 // The closing chapters implement nature-inspired optimization algorithms,

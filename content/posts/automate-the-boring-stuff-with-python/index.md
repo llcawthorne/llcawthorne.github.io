@@ -45,9 +45,8 @@ for path in Path.cwd().glob("*.txt"):
         print(f"Found {len(matches)} phone number(s) in {path.name}")
 ```
 
-The middle third provides very approachable recipes for manipulating everyday
-business documents, like updating produce prices across spreadsheet cells with
-`openpyxl`:
+From there, the book turns into a tour of practical recipes, like updating
+produce prices across spreadsheet cells with `openpyxl`:
 
 ```python
 # Chapter 14 manipulates spreadsheets using openpyxl:

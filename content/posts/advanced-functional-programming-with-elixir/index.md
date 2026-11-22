@@ -19,21 +19,17 @@ Passes with the same datetime conflict, but should still be equal by `id`)
 motivated `contramap` far better than an abstract definition ever could have:
 
 ```elixir
-# Chapter 2 uses FastPass to demonstrate why protocols need contramap:
-defmodule FunPark.FastPass do
-  @enforce_keys [:id, :datetime, :patron_id]
-  defstruct [:id, :datetime, :patron_id]
-end
+# Chapter 2 defines contramap as a plain comparator map so types can have
+# more than one domain-specific notion of equality:
+defmodule FunPark.Eq.Utils do
+  alias FunPark.Eq
 
-# Protocols dispatch on type only, but domain logic requires multiple notions of equality:
-defmodule FunPark.Eq.FastPass do
-  import FunPark.Eq, only: [contramap: 2]
-
-  # Primary business equality compares FastPass by ID:
-  def by_id, do: contramap(& &1.id, FunPark.Eq.Integer)
-
-  # Schedule conflict equality compares by reservation datetime:
-  def by_datetime, do: contramap(& &1.datetime, FunPark.Eq.DateTime)
+  def contramap(f) do
+    %{
+      eq?: fn a, b -> Eq.eq?(f.(a), f.(b)) end,
+      not_eq?: fn a, b -> Eq.not_eq?(f.(a), f.(b)) end
+    }
+  end
 end
 ```
 
@@ -45,22 +41,25 @@ one place where all the abstract machinery (`Eq.All`, comparators built with
 ```elixir
 # Chapter 4 combines comparators monoidally using Eq.All:
 defmodule FunPark.Monoid.Eq.All do
-  @behaviour FunPark.Monoid
+  defstruct eq?: &FunPark.Monoid.Eq.All.default_eq?/2,
+            not_eq?: &FunPark.Monoid.Eq.All.default_not_eq?/2
 
-  def empty, do: fn _a, _b -> true end
-
-  # Combining two comparison functions using short-circuiting boolean &&:
-  def concat(eq1, eq2) do
-    fn a, b -> eq1.(a, b) && eq2.(a, b) end
-  end
+  def default_eq?(_, _), do: true
+  def default_not_eq?(_, _), do: false
 end
 
-# Composing multiple domain rules into a single reusable equality validator:
-combined_check =
-  FunPark.Monoid.concat_all(
-    FunPark.Monoid.Eq.All,
-    [valid_height_eq, valid_age_eq, valid_pass_eq]
-  )
+defimpl FunPark.Monoid, for: FunPark.Monoid.Eq.All do
+  alias FunPark.Monoid.Eq.All
+
+  def empty(_), do: %All{}
+
+  def append(%All{} = eq1, %All{} = eq2) do
+    %All{
+      eq?: fn a, b -> eq1.eq?.(a, b) && eq2.eq?.(a, b) end,
+      not_eq?: fn a, b -> eq1.not_eq?.(a, b) || eq2.not_eq?.(a, b) end
+    }
+  end
+end
 ```
 
 The monad theory was thin and abstract on its own and only came together once

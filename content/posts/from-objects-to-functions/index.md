@@ -59,30 +59,34 @@ error-accumulating validation with `` `!` `` and `` `*` `` operators,
 contrasted against the way monads short-circuit:
 
 ```kotlin
-// The middle chapters introduce Outcome<E, T> to replace exceptions and nulls,
-// showing how applicatives accumulate errors while monads short-circuit:
-sealed class Outcome<out E : Any, out T : Any> {
+// Chapters 7 and 11 replace exceptions with Outcome<E, T>, contrasting
+// monadic bind (short-circuiting) with applicative failure accumulation:
+sealed class Outcome<out E : OutcomeError, out T : Any> {
     data class Success<out T : Any>(val value: T) : Outcome<Nothing, T>()
-    data class Failure<out E : Any>(val error: E) : Outcome<E, Nothing>()
+    data class Failure<out E : OutcomeError>(val error: E) : Outcome<E, Nothing>()
 
-    fun <R : Any> transform(f: (T) -> R): Outcome<E, R> = when (this) {
+    fun <U : Any> transform(f: (T) -> U): Outcome<E, U> = when (this) {
         is Success -> Success(f(value))
         is Failure -> this
     }
+}
 
-    // Applicative combination collects multiple validation errors:
-    fun <E2 : Any, R : Any> combine(
-        other: Outcome<E2, R>,
-        combineErrors: (E, E2) -> E
-    ): Outcome<E, Pair<T, R>> = when (this) {
-        is Success -> when (other) {
-            is Success -> Success(Pair(value, other.value))
-            is Failure -> other as Outcome<E, Nothing>
-        }
-        is Failure -> when (other) {
-            is Success -> this
-            is Failure -> Failure(combineErrors(error, other.error))
-        }
+fun <E : OutcomeError, T : Any, U : Any> Outcome<E, T>.bind(
+    f: (T) -> Outcome<E, U>
+): Outcome<E, U> = when (this) {
+    is Outcome.Success -> f(value)
+    is Outcome.Failure -> this
+}
+
+fun <E : OutcomeError, T : Any> combineFailures(
+    first: Outcome<E, T>,
+    second: Outcome<E, T>,
+    combine: (E, E) -> E
+): Outcome<E, T> = when (first) {
+    is Outcome.Success -> second
+    is Outcome.Failure -> when (second) {
+        is Outcome.Success -> first
+        is Outcome.Failure -> Outcome.Failure(combine(first.error, second.error))
     }
 }
 ```
@@ -180,10 +184,9 @@ probably would have served the book's own goals better than building JSON
 parsing from scratch. There's also an optional 50-page category theory appendix,
 which was a mixed bag. Functors, monads, and comonads mostly confirmed what the
 main text had already taught me, and Kleisli categories turned out to be `bind`
-with different notation once I decoded them, but profunctors and
-the Yoneda lemma
-were presented abstractly enough that I had to reconstruct them from the code
-examples myself before they landed.
+with different notation once I decoded them, but profunctors and the Yoneda
+lemma were presented abstractly enough that I had to reconstruct them from the
+code examples myself before they landed.
 
 Looking back at it now, after a stretch in Haskell, I remember a lot more about
 the DDD and TDD from this book than I do about the details of Kotlin. It was

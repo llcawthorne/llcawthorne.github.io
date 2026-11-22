@@ -93,26 +93,25 @@ parseLines context txts =
 
 Threading configuration through the program was my first hands-on look at the
 Reader pattern and monad transformers, well before my other books covered them
-in depth. The book introduces `ReaderT` to pass environment settings implicitly
-through the build pipeline without cluttering function signatures:
+in depth. Chapter 7 replaces manual `Env` parameter passing with `Reader`:
 
 ```haskell
--- Chapter 7 threads configuration through the program using ReaderT and IO:
-data Env = Env
-  { envBlogName  :: String
-  , envInputDir  :: FilePath
-  , envOutputDir :: FilePath
-  }
+-- Chapter 7 replaces manual Env threading with Reader:
+-- Before:
+txtsToRenderedHtml :: Env -> [(FilePath, String)] -> [(FilePath, String)]
+txtsToRenderedHtml env txtFiles =
+  let txtOutputFiles = map toOutputMarkupFile txtFiles
+      index = ("index.html", buildIndex env txtOutputFiles)
+      htmlPages = map (convertFile env) txtOutputFiles
+  in map (fmap Html.render) (index : htmlPages)
 
-type App a = ReaderT Env IO a
-
--- Using ask to extract configuration without manual parameter plumbing:
-buildBlog :: App ()
-buildBlog = do
-  env <- ask
-  liftIO $ putStrLn ("Building blog: " <> envBlogName env)
-  files <- liftIO $ listDirectory (envInputDir env)
-  traverse_ processFile files
+-- After: Reader threads Env implicitly through do notation:
+txtsToRenderedHtml :: [(FilePath, String)] -> Reader Env [(FilePath, String)]
+txtsToRenderedHtml txtFiles = do
+  let txtOutputFiles = map toOutputMarkupFile txtFiles
+  index <- (,) "index.html" <$> buildIndex txtOutputFiles
+  htmlPages <- traverse convertFile txtOutputFiles
+  pure $ map (fmap Html.render) (index : htmlPages)
 ```
 
 The testing chapter uses `hspec` with automatic test discovery, which was nice

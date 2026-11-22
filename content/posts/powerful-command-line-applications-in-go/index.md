@@ -30,9 +30,8 @@ did I learn a lot about using Go for small to intermediate-sized projects,
 but I learned a lot about writing good command-line apps that I can take
 with me to other languages.
 
-The progression starts with fundamentals: building a standard command-line word
-and line counter using standard flags, while wisely decoupling I/O via
-`io.Reader` so test cases can be written against in-memory buffers:
+The book starts with a simple word and line counter using `flag`, decoupling
+I/O behind `io.Reader` so you can test it with a `bytes.Buffer`:
 
 ```go
 // Chapters 1 and 2 start with standard flag-based word/line counting,
@@ -58,9 +57,8 @@ func main() {
 }
 ```
 
-The middle projects step up the complexity significantly. Building the Markdown
-Previewer (`mdp`) involves coordinating file I/O, temporary file generation,
-HTML templating, and launching external system browser processes:
+Projects like the Markdown Previewer (`mdp`) pull together file I/O, temp files,
+HTML templates, and launching a browser:
 
 ```go
 // Chapter 3 builds the Markdown previewer, converting markdown to HTML
