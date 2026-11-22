@@ -1,6 +1,6 @@
 ---
 title: "100 Exercises to Learn Rust"
-date: "2026-11-23T06:00:00-05:00"
+date: '2026-11-23T06:00:00-05:00'
 draft: false
 tags: [rust, programming, book-review]
 ---
@@ -26,31 +26,113 @@ That lightweight scope was an asset rather than a drawback: it gave just enough
 structural meat to naturally motivate constructor validation, state transitions,
 collection trade-offs (`Vec` to `HashMap` to `BTreeMap`), `Index` and `IndexMut`
 mechanics, and eventually multi-threaded client-server channels without getting
-bogged down in domain trivia.
+bogged down in domain trivia:
 
-I know Luca also has a dedicated _Build Your Own Jira with Rust_ workshop, and I
+```rust
+// Chapter 3 starts with basic struct encapsulation and invariant validation:
+pub struct Ticket {
+    title: String,
+    description: String,
+    status: String,
+}
+
+impl Ticket {
+    pub fn new(title: String, description: String, status: String) -> Self {
+        if title.is_empty() || title.len() > 50 {
+            panic!("Title must not be empty and cannot exceed 50 bytes");
+        }
+        if description.is_empty() || description.len() > 500 {
+            panic!("Description must not be empty and cannot exceed 500 bytes");
+        }
+        if status != "To-Do" && status != "In Progress" && status != "Done" {
+            panic!("Only `To-Do`, `In Progress`, and `Done` statuses are allowed");
+        }
+        Ticket { title, description, status }
+    }
+
+    pub fn title(&self) -> &str {
+        &self.title
+    }
+}
+```
+
+I know Luca also has a dedicated *Build Your Own Jira with Rust* workshop, and I
 wonder if that repository builds out a more fully functional system. Given how
 clean and approachable his explanations and architectural style are, it's
 definitely something I want to skim on GitHub.
 
 Where this resource really shines is as a companion to
-[_The Rust Programming Language_ (TRPL)](https://rust-book.cs.brown.edu). TRPL
-is indispensable for theory and foundational language semantics, but it is
-theory-heavy and its hands-on projects are sparse. _100 Exercises_ fills that
-exact void. It bridges the gap between reading about ownership and actually
-fighting the borrow checker across thread boundaries, interior mutability
-(`RefCell`, `Mutex`, `RwLock`), and scoped threads.
+[*The Rust Programming Language* (TRPL)](https://rust-book.cs.brown.edu).
+TRPL is indispensable for theory and foundational language semantics, but it
+is theory-heavy and its hands-on projects are sparse. *100 Exercises* fills
+that exact void. It bridges the gap between reading about ownership and
+actually fighting the borrow checker across thread boundaries, interior
+mutability (`RefCell`, `Mutex`, `RwLock`), and scoped threads.
 
 Chapter 7 (Threads) was the highlight of the second half, even if its ending
 felt a little anti-climactic: after spending nearly the entire chapter building
 out a channel-based client/server architecture, the final exercise swaps it out
-entirely for `Arc<RwLock<TicketStore>>`. In Go or Elixir, the channel
-implementation would have been the final word, so pivoting to locks at the last
-minute felt abrupt, and we barely got to spend any time with that final
-concurrent design before moving on. Still, it drove home an important Rust
-distinction: because `Send` and `Sync` guarantee data-race freedom at compile
-time, `Arc<RwLock<T>>` is often the cleaner, lower-overhead choice for shared
-in-memory state, leaving channels for work queues and decoupled tasks.
+entirely for `Arc<RwLock<TicketStore>>`:
+
+```rust
+// Chapter 7 builds out a multi-threaded client-server architecture using channels:
+enum Command {
+    Insert {
+        draft: TicketDraft,
+        response_channel: SyncSender<TicketId>,
+    },
+    Get {
+        id: TicketId,
+        response_channel: SyncSender<Option<Ticket>>,
+    },
+}
+
+pub struct TicketStoreClient {
+    sender: SyncSender<Command>,
+}
+
+impl TicketStoreClient {
+    pub fn insert(&self, draft: TicketDraft) -> Result<TicketId, OverloadedError> {
+        let (response_sender, response_receiver) = std::sync::mpsc::sync_channel(1);
+        self.sender
+            .try_send(Command::Insert {
+                draft,
+                response_channel: response_sender,
+            })
+            .map_err(|_| OverloadedError)?;
+        Ok(response_receiver.recv().unwrap())
+    }
+}
+```
+
+In Go or Elixir, the channel implementation would have been the final word, so
+pivoting to locks at the last minute felt abrupt, and we barely got to spend any
+time with that final concurrent design before moving on. Still, it drove home an
+important Rust distinction: because `Send` and `Sync` guarantee
+data-race freedom at compile time, `Arc<RwLock<T>>` is often the cleaner,
+lower-overhead choice for shared in-memory state, leaving channels for work
+queues and decoupled tasks:
+
+```rust
+// The final concurrent iteration swaps out channels for an in-memory lock:
+#[derive(Clone)]
+pub struct TicketStore {
+    tickets: Arc<RwLock<BTreeMap<TicketId, Ticket>>>,
+}
+
+impl TicketStore {
+    pub fn new() -> Self {
+        Self {
+            tickets: Arc::new(RwLock::new(BTreeMap::new())),
+        }
+    }
+
+    pub fn get(&self, id: TicketId) -> Option<Ticket> {
+        let store = self.tickets.read().unwrap();
+        store.get(&id).cloned()
+    }
+}
+```
 
 Chapter 8 (Futures), by comparison, felt much thinner. Instead of continuing to
 evolve `TicketStore`, it drops down to small, contrived `TcpListener` echo
@@ -65,9 +147,8 @@ ticket store. I really liked that Luca provided the spec as a `requests.http`
 file rather than rigid unit tests, because it gives you a clear contract while
 leaving the implementation completely open. Rather than guessing my way through
 `axum`, `serde`, and `tokio` all at once, though, I'm shelving the Final
-Challenge for now and heading straight into Luca's _Zero to Production in Rust_.
+Challenge for now and heading straight into Luca's *Zero to Production in Rust*.
 Once I have a proper foundation in Tokio and Rust web services, I'll come back
 and tackle it from a place of knowledge rather than trial and error.
 
-Full
-[book notes](https://github.com/llcawthorne/book-notes/blob/main/rust/100-exercises/book-notes.md).
+Full [book notes](https://github.com/llcawthorne/book-notes/blob/main/rust/100-exercises/book-notes.md).

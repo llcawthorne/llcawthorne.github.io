@@ -42,5 +42,3 @@ since I mostly just try to jot down core ideas when I'm listening on a run.
 There were plenty of good observations in here that I didn't get down, but I
 think I managed to capture the main points that really struck me. It's a long
 listen, but well worth the time.
-
-Full [book notes](https://github.com/llcawthorne/book-notes/blob/main/architecture/software-engineering-at-google/book-notes.md).

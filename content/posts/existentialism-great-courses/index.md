@@ -32,8 +32,3 @@ When the lecture asked me to fill in the blank on "I am ___," I immediately
 reached for "Senior Software Engineer," which was exactly the trap Sartre was
 pointing at: you're always more than your vocation, no matter how many labels
 you stack up.
-
-Full book notes for
-[No Excuses](https://github.com/llcawthorne/book-notes/blob/main/philosophy/no-excuses/book-notes.md)
-and
-[Existentialism and the Authentic Life](https://github.com/llcawthorne/book-notes/blob/main/philosophy/existentialism-and-the-authentic-life/book-notes.md).

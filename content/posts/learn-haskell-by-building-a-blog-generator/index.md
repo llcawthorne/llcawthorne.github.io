@@ -22,19 +22,104 @@ small embedded domain-specific language (EDSL), and it's really pleasant to use.
 Along the way the book makes some smart, practical design points, like keeping
 implementation details in an `Html.Internal` module while exposing a clean
 public API with an explicit export list, and using `newtype` to keep raw strings
-and HTML from getting mixed up.
+and HTML from getting mixed up:
+
+```haskell
+-- Chapter 3 starts by creating a type-safe HTML domain-specific language:
+newtype Html = Html String
+newtype Structure = Structure String
+newtype Title = Title String
+
+html_ :: Title -> Structure -> Html
+html_ (Title title) (Structure content) =
+  Html
+    ( el "html"
+      ( el "head" (el "title" (escape title))
+        <> el "body" content
+      )
+    )
+
+p_ :: String -> Structure
+p_ = Structure . el "p" . escape
+
+h1_ :: String -> Structure
+h1_ = Structure . el "h1" . escape
+
+render :: Html -> String
+render (Html str) = str
+```
 
 What worked best is that you end up with a real, working tool instead of a pile
 of toy exercises, and that makes the concepts stick in a way pure explanation
 doesn't. Records, recursion, `Either` for error handling, and passing an
 environment through a program all show up because the project needs them, so
-their purpose is obvious. Threading configuration through the program was my
-first hands-on look at the Reader pattern and monad transformers, well before my
-other books covered them in depth. The testing chapter uses `hspec` with
-automatic test discovery, which was nice to work with, and it left me with a
-much better impression of Haskell testing than the cruder harness in another
-book I was reading at the time. It also takes a worthwhile detour into
-`optparse-applicative` instead of hand-rolling argument parsing.
+their purpose is obvious. The custom markup parser in the middle of the book
+gives a very practical demonstration of recursive list processing and stateful
+pattern matching across text lines:
+
+```haskell
+-- The middle chapters design a custom markup parser using recursive pattern matching:
+type Document = [Structure]
+
+data Structure
+  = Heading Natural String
+  | Paragraph String
+  | UnorderedList [String]
+  | CodeBlock [String]
+  deriving (Eq, Show)
+
+parseLines :: Maybe Structure -> [String] -> Document
+parseLines context txts =
+  case txts of
+    [] -> maybeToList context
+    ('*' : ' ' : line) : rest ->
+      maybe id (:) context (Heading 1 (trim line) : parseLines Nothing rest)
+    ('-' : ' ' : line) : rest ->
+      case context of
+        Just (UnorderedList list) ->
+          parseLines (Just (UnorderedList (list <> [trim line]))) rest
+        _ ->
+          maybe id (:) context (parseLines (Just (UnorderedList [trim line])) rest)
+    currentLine : rest ->
+      let line = trim currentLine
+      in if line == ""
+           then maybe id (:) context (parseLines Nothing rest)
+           else case context of
+                  Just (Paragraph p) ->
+                    parseLines (Just (Paragraph (unwords [p, line]))) rest
+                  _ ->
+                    maybe id (:) context (parseLines (Just (Paragraph line)) rest)
+```
+
+Threading configuration through the program was my first hands-on look at the
+Reader pattern and monad transformers, well before my other books covered them
+in depth. The book introduces `ReaderT` to pass environment settings implicitly
+through the build pipeline without cluttering function signatures:
+
+```haskell
+-- Chapter 7 threads configuration through the program using ReaderT and IO:
+data Env = Env
+  { envBlogName  :: String
+  , envInputDir  :: FilePath
+  , envOutputDir :: FilePath
+  }
+
+type App a = ReaderT Env IO a
+
+-- Using ask to extract configuration without manual parameter plumbing:
+buildBlog :: App ()
+buildBlog = do
+  env <- ask
+  liftIO $ putStrLn ("Building blog: " <> envBlogName env)
+  files <- liftIO $ listDirectory (envInputDir env)
+  traverse_ processFile files
+```
+
+The testing chapter uses `hspec` with automatic test discovery, which was nice
+to work with, and it left me with a much better impression of Haskell testing
+than the cruder harness in another book I was reading at the time. It also takes
+a worthwhile detour into `optparse-applicative` instead of hand-rolling
+argument parsing.
 
 The later chapters thin out, though. The testing chapter only tests one module
 and leaves the rest as optional practice, and the documentation chapter is
@@ -61,5 +146,3 @@ to a reason to use it, and its weaknesses are mostly at the end, where testing
 and documentation get thinner treatment, plus the occasional example that
 doesn't compile as written. It works best alongside a more thorough book that
 explains the theory the project leans on.
-
-Full [book notes](https://github.com/llcawthorne/book-notes/blob/main/haskell/blog-generator/book-notes.md).

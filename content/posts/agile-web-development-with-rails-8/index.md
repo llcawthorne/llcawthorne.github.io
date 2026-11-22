@@ -33,6 +33,31 @@ expected too. As a longtime JSF developer I'm instinctively wary of anything
 promising to hide JavaScript from you, but Turbo/Stimulus make JS a first-class
 citizen without demanding you write obnoxious amounts of it.
 
+The early application iterations start by generating the product maintenance
+scaffolding, defining model associations, and enforcing validation rules right
+on ActiveRecord models:
+
+```ruby
+# Chapters 6 and 7 establish ActiveRecord models, migrations, and validations:
+class Product < ApplicationRecord
+  has_many :line_items
+  before_destroy :ensure_not_referenced_by_any_line_item
+
+  validates :title, :description, :image_url, presence: true
+  validates :title, uniqueness: true
+  validates :price, numericality: { greater_than_or_equal_to: 0.01 }
+
+  private
+
+  def ensure_not_referenced_by_any_line_item
+    unless line_items.empty?
+      errors.add(:base, "Line Items present")
+      throw :abort
+    end
+  end
+end
+```
+
 Testing was the sharpest contrast with JEE. Heavyweight containers make fast
 test cycles a real problem, and Capybara spinning up a lightweight server
 against headless Chrome, backed by Minitest that's actually fast, means I've got
@@ -42,6 +67,31 @@ though, which brought back some uncomfortable memories of flaky Selenium and Geb
 tests from my Java days. I'm a BDD fan, so RSpec being a real drop-in swap for
 Minitest mattered to me, same reason I liked Geb (Groovy) back when I was
 Groovy-curious and why I already love hspec in Haskell.
+
+The middle chapters hotwire the storefront using Turbo Streams to replace the
+cart partial in the sidebar asynchronously without requiring full page
+reloads:
+
+```ruby
+# Chapter 11 hotwires the storefront cart using Turbo Streams:
+# app/controllers/line_items_controller.rb
+def create
+  product = Product.find(params[:product_id])
+  @line_item = @cart.add_product(product)
+
+  respond_to do |format|
+    if @line_item.save
+      format.turbo_stream {
+        render turbo_stream: [
+          turbo_stream.replace(:cart, partial: "layouts/cart", locals: { cart: @cart }),
+          turbo_stream.replace("notice", partial: "store/notice", locals: { notice: "Added to cart." })
+        ]
+      }
+      format.html { redirect_to store_index_url }
+    end
+  end
+end
+```
 
 ActiveRecord's reflection-based models were a big step up coming from Java: no
 verbose POJO to wire up for every new table, no middleware class you're forced
@@ -60,6 +110,26 @@ own validation error messages, live in the same YAML files beats splitting your
 translations from the framework's built-in ones the way Java properties files
 tend to.
 
+The advanced iterations build out full inbound email routing with Action
+Mailbox, routing incoming support inquiries directly to a mailbox controller
+that links them to customer orders:
+
+```ruby
+# Chapter 16 processes incoming emails using Action Mailbox:
+class SupportMailbox < ApplicationMailbox
+  def process
+    recent_order = Order.where(email: mail.from_address.to_s).order("created_at desc").first
+
+    SupportRequest.create!(
+      email: mail.from_address.to_s,
+      subject: mail.subject,
+      body: mail.decoded,
+      order: recent_order
+    )
+  end
+end
+```
+
 Most of my reactions here are colored by the JEE lens, and most things look good
 next to JEE, it's an old, overcomplicated, designed-by-committee way of building
 web apps. But Rails earned its reputation independent of that comparison: an
@@ -68,5 +138,3 @@ all-inclusive framework that stays flexible everywhere except right at its core
 Django's next on the list, then a pure JavaScript frontend, then something
 slimmed down like a Go microservice or a Compojure backend, to see what the
 batteries-included approach actually costs you once the batteries are gone.
-
-Full [book notes](https://github.com/llcawthorne/book-notes/blob/main/ruby/agile-web-development/book-notes.md).

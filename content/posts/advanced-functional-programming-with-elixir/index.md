@@ -16,16 +16,57 @@ around a companion library called `FunPark`, a teaching-scale version of Koski's
 real production package, `Funx`. The theme park was a good choice, and it paid
 off most in the `Eq`/`FastPass` chapter, where a real business rule (two Fast
 Passes with the same datetime conflict, but should still be equal by `id`)
-motivated `contramap` far better than an abstract definition ever could have.
+motivated `contramap` far better than an abstract definition ever could have:
+
+```elixir
+# Chapter 2 uses FastPass to demonstrate why protocols need contramap:
+defmodule FunPark.FastPass do
+  @enforce_keys [:id, :datetime, :patron_id]
+  defstruct [:id, :datetime, :patron_id]
+end
+
+# Protocols dispatch on type only, but domain logic requires multiple notions of equality:
+defmodule FunPark.Eq.FastPass do
+  import FunPark.Eq, only: [contramap: 2]
+
+  # Primary business equality compares FastPass by ID:
+  def by_id, do: contramap(& &1.id, FunPark.Eq.Integer)
+
+  # Schedule conflict equality compares by reservation datetime:
+  def by_datetime, do: contramap(& &1.datetime, FunPark.Eq.DateTime)
+end
+```
 
 The quality was uneven, but in a predictable way. Eq, Ord, and Predicates were a
 low bar that the book cleared easily. Monoid was the standout chapter, and the
 one place where all the abstract machinery (`Eq.All`, comparators built with
-`contramap`) paid off concretely enough to justify the ceremony. The monad
-theory was thin and abstract on its own and only came together once Maybe and
-Either gave it somewhere to land. The one real gap was motivation for Reader and
-Effect, which never quite sold me. The mechanics were fine, but no example was
-compelling enough to answer "why bother wrapping this?"
+`contramap`) paid off concretely enough to justify the ceremony:
+
+```elixir
+# Chapter 4 combines comparators monoidally using Eq.All:
+defmodule FunPark.Monoid.Eq.All do
+  @behaviour FunPark.Monoid
+
+  def empty, do: fn _a, _b -> true end
+
+  # Combining two comparison functions using short-circuiting boolean &&:
+  def concat(eq1, eq2) do
+    fn a, b -> eq1.(a, b) && eq2.(a, b) end
+  end
+end
+
+# Composing multiple domain rules into a single reusable equality validator:
+combined_check =
+  FunPark.Monoid.concat_all(
+    FunPark.Monoid.Eq.All,
+    [valid_height_eq, valid_age_eq, valid_pass_eq]
+  )
+```
+
+The monad theory was thin and abstract on its own and only came together once
+Maybe and Either gave it somewhere to land. The one real gap was motivation for
+Reader and Effect, which never quite sold me. The mechanics were fine, but no
+example was compelling enough to answer "why bother wrapping this?"
 
 The Eq and Ord chapters are straightforward once you accept that Elixir
 protocols dispatch on struct type only, which forces workarounds like
@@ -75,7 +116,33 @@ nil` checking grates on me. `Either` wins over `Maybe` when you need to carry
 _why_ something failed. Choosing `bind` to fail fast versus `ap` to collect all
 the errors was the most concrete moment in the whole book where an abstraction
 proved its worth, since the same operations give you two different validation
-strategies with one shared vocabulary.
+strategies with one shared vocabulary:
+
+```elixir
+# Chapters 8 and 9 contrast fail-fast binding with error-accumulating validation:
+defmodule FunPark.Ride.FastLane do
+  import FunPark.Monad.Either, only: [bind: 2, right: 1, left: 1]
+
+  # Fail-fast pipeline: aborts at the first failing condition:
+  def ensure_fast_pass_lane(%Patron{} = patron, %Ride{} = ride) do
+    patron
+    |> ensure_height(ride)
+    |> bind(&ensure_age(&1, ride))
+    |> bind(&ensure_ticket(&1, ride))
+  end
+
+  # Applicative traversal: accumulates all validation errors simultaneously:
+  def validate_eligibility(%Patron{} = patron, %Ride{} = ride) do
+    validators = [
+      &ensure_height(&1, ride),
+      &ensure_age(&1, ride),
+      &ensure_ticket(&1, ride)
+    ]
+
+    FunPark.Monad.Either.validate(patron, validators)
+  end
+end
+```
 
 Effect never made a compelling case for why actions specifically need to be
 trapped in a monad, though the ride repository example was believable as a real
@@ -92,5 +159,3 @@ Overall, it's a good, easy introduction to FP for someone with some prior
 exposure who wants examples grounded in a domain instead of math. I'm glad I had
 AI on hand to work through the parts the book left underexplained, especially
 the Foldable predicate case, since it would've been a rougher read alone.
-
-Full [book notes](https://github.com/llcawthorne/book-notes/blob/main/elixir/advanced-fp/book-notes.md).

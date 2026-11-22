@@ -24,5 +24,3 @@ advice on dealing with interruptions by offloading as much of your thought
 process as possible instead of trying to hold it all in your head. That's
 basically what I use Obsidian for at home, and at work I've had the same
 `notes.txt` file open for ten years that's probably 50 pages long by now.
-
-Full [book notes](https://github.com/llcawthorne/book-notes/blob/main/architecture/the-programmers-brain/book-notes.md).

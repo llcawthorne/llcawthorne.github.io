@@ -20,5 +20,3 @@ and remember the thought that went into them. I may start using
 mostly listened to this on runs, my notes don't really do it justice. I want to
 go back sometime when I'm not out of breath and write proper summaries of the
 ratings for each architecture style.
-
-Full [book notes](https://github.com/llcawthorne/book-notes/blob/main/architecture/fundamentals-of-software-architecture/book-notes.md).

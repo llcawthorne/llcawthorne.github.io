@@ -20,5 +20,3 @@ book this dense with concepts. The narration keeps a good pace, and the material
 is conversational enough that it doesn't need diagrams on every page to land. If
 you've read the original, it's worth a revisit, and if you haven't, this is the
 version to start with.
-
-Full [book notes](https://github.com/llcawthorne/book-notes/blob/main/architecture/the-pragmatic-programmer/book-notes.md).
