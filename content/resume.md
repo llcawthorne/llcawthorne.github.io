@@ -25,8 +25,8 @@ and tuning legacy Java EE and Oracle platforms.
   Microsoft SQL Server, AWS, and HashiCorp Vault, Consul, and Nomad).
 - Use AI-assisted development tools (Claude Code, Cursor, GitHub Copilot) day to
   day for implementation and debugging.
-- Independently designed, wrote, and tuned a large PL/SQL package, diving into
-  Oracle internals to resolve performance issues.
+- Independently designed, wrote, and tuned a large legacy data deletion package
+  in PL/SQL, diving into Oracle internals to resolve performance issues.
 - Took a leading role in a seven-developer agile team and researched automated
   unit, integration, and acceptance testing to ease team growth pains.
 - Maintain Subrosource Classic with yearly security patches and vulnerability
@@ -48,7 +48,7 @@ and tuning legacy Java EE and Oracle platforms.
   a 24-hour emergency on-call rotation.
 - Supervised 20–40 technical support representatives and shared primary
   operational responsibility for a $10M regional ISP through acquisition by a
-  super-regional provider and EarthLink.
+  super-regional provider and, ultimately, EarthLink.
 
 ### Database Administrator, Doulos Productions (Apr 1992 – Nov 1996)
 
