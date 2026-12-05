@@ -1,111 +1,146 @@
 ---
 title: "Resume"
-date: 2026-08-03
+date: 2026-12-05
 ShowReadingTime: false
 ShowToc: false
 ---
 
-# Lewis Cawthorne
+**Lewis Cawthorne** · [llcawthorne@gmail.com](mailto:llcawthorne@gmail.com) ·
+[GitHub](https://github.com/llcawthorne) ·
+[LinkedIn](https://www.linkedin.com/in/llcawthorne) · [Projects](/projects/)
 
-llcawthorne@gmail.com
+Senior software developer and technical lead with over a decade of enterprise
+engineering experience, university-level computer science teaching, and early
+career roots in ISP operations and Linux administration. Comfortable shipping in
+modern AI-assisted workflows and cloud-backed architectures, as well as owning,
+securing, and performance-tuning long-lived Java EE and Oracle systems.
 
-Senior Software Developer at EXL, working on the Subrosource platform.
+## Professional Experience
 
-## Degrees
+### Senior Software Developer & Technical Lead, EXL (Jan 2015 – Present)
 
-**Masters of Engineering, Computer Science, University of South Carolina, Columbia, SC, Dec 2014**  
-Specialization: Information Security
+- **Platform Lead & Modernization:** Over a decade on the Subrosource insurance
+  platform, serving as platform lead for Subrosource Classic (Java EE / Oracle)
+  while contributing to its ground-up replacement on an OSGi backend (Java 11 to
+  Java 25), Angular frontend, Microsoft SQL Server, AWS, and HashiCorp tooling
+  (Vault, Consul, Nomad) ahead of customer migration.
+- **AI-Assisted Engineering:** Integrate AI coding tools (GitHub Copilot,
+  Cursor, Claude Code) into daily development, debugging, and refactoring
+  workflows.
+- **Oracle & PL/SQL Performance Tuning:** Independently designed, implemented,
+  and tuned a large PL/SQL package, diving into Oracle internals to eliminate
+  production bottlenecks.
+- **Agile Team Leadership & Testing:** Took a leading role in a seven-developer
+  agile team and researched automated unit, integration, and acceptance testing
+  strategies to support team growth.
+- **Security & Legacy Platform Operations:** Maintain Subrosource Classic with
+  annual security patching and vulnerability remediation; upgraded production
+  stacks across WebLogic 10.3 to 12 and Java 1.6 to 1.8.
+- **Support Tooling & Data Migrations:** Built an internal import-debugging web
+  app (Java EE 7, JDK 8, GlassFish 4.1, Vaadin GWT, Oracle 11g) and led an
+  80,000-claim customer onboarding migration (500,000+ relational rows) using
+  awk scripts, C#, and custom PL/SQL.
 
-**BS, Computer Science, University of South Carolina, Columbia, SC, Aug 2011**  
-Minor: Mathematics
+### Linux System Administrator, EMR Technical Solutions (Feb 2010 – Jun 2010)
 
-**AS, High Honors, Midlands Technical College, Columbia, SC, May 2009**
+- Set up and maintained server applications across three Linux hosts.
+- Managed host security, including detecting and remediating prior intrusions.
 
-## Professional Employment
+### Network Administrator, Wave / Durocom / Volaris Online (Jun 1995 – Sep 2002)
 
-**Senior Software Developer and Technical Lead, EXL, Jan 2015 - present**
+- Led the buildout of a regional ISP that grew to 3,000–4,000 customers.
+- Maintained 14 high-volume servers across multiple operating systems and shared
+  a 24-hour emergency on-call rotation.
+- Supervised 20–40 technical support representatives and shared primary
+  operational responsibility for a $10M regional ISP through acquisition by a
+  super-regional provider and EarthLink.
 
-- Long-tenured technical contributor on the Subrosource platform, now over a decade with the team
-- Platform lead for Subrosource Classic (the original Java EE / Oracle-based application) and a contributor on its ground-up replacement, built on an OSGi backend (started on Java 11, now on Java 25) with an Angular frontend, backed by Microsoft SQL Server, hosted on AWS, with infrastructure supported by HashiCorp tooling (Vault, Consul, Nomad)
-- Maintain operation of Subrosource Classic and ensure it gets yearly security patches, in addition to new development work on its replacement, ahead of an eventual customer migration off the older platform
-- Extensive experience with Oracle and PL/SQL; independently designed, wrote, and performance-tuned a large PL/SQL package, including deep dives into Oracle internals to resolve performance issues
-- Using AI-assisted development tools day to day, including GitHub Copilot, Cursor, and Claude Code
-- Took a leading role in an agile group with seven developers acting within a larger corporate organization to provide software and services to insurance domain customers
-- Updated Subrosource Classic from Weblogic 10.3 to Weblogic 12 and from Java 1.6 to Java 1.8
-- Maintained, extended, and helped secure the Subrosource Classic Java EE 5 application on Oracle WebLogic Application Server and Java 1.6 backed by an Oracle 11g database
-- Performed security scans with HP Fortify software and patched found vulnerabilities
-- Developed a web application to provide insight to support technicians debugging general data import issues with JDK 8 and Java EE 7 technologies running on Glassfish 4.1 Application Server with a Vaadin GWT-based rich user interface accessing an Oracle 11g database and custom scripts to extract text log information
-- Researched and made recommendations on ways to ease development team growth pains by better incorporating automated unit, integration, and acceptance testing
-- Wrote, tested, and debugged a batch process based on preexisting procedural logic to on-board a new customer by cleaning, transforming, and importing 80,000 customer claim records which were split up to over half a million relational table entries; primarily handled through the creation and integration of new awk processing scripts, some modification of a C# account registration program, and PL/SQL customizations in the database to handle customer specific account logic
+### Database Administrator, Doulos Productions (Apr 1992 – Nov 1996)
 
-**Teaching Assistant, University of South Carolina, Aug 2012 - Dec 2014**
+- Created and maintained a 100,000-record relational database and administered a
+  VM386 multiuser dumb-terminal system.
 
-- Fall 2014: Lecture Instructor for CSCE 212 - Intro to Computer Architecture (Assembly)
-- Summer 2014: Lecture Instructor for CSCE 146 - Data Structures Using Java (Java)
-- Spring 2014: Lecture Instructor for CSCE 212 - Intro to Computer Architecture (Assembly)
-- Fall 2013: Lecture Instructor and Lab TA for CSCE 101 - Intro to Computing (Java)
-- Spring 2013: Lecture Instructor for CSCE 204 - Program Design and Development (Visual Basic)
-- Fall 2012: Lab TA for CSCE 145 - Algorithmic Design (Java)
+## Teaching & Academic Experience
 
-**Research Assistant, Center for Information Assurance Engineering at USC, Aug 2011 - Dec 2014**
+### Teaching Assistant & Lecture Instructor, USC (Aug 2012 – Dec 2014)
 
-- Quantum Complexity Theory research advised by Dr. Stephen A. Fenner
-- Analyzed algorithms which require quantum computers and how problems solvable via quantum algorithms, such as factoring, differ in structure from classical problems
-- Studied quantum entanglement effects on classic two party game theory
-- Investigated mutually unbiased bases for secure quantum key distribution
-- Expanded a C program for web based analysis and graphing of lambda closure functions including a LaTeX based formula parser
+- **CSCE 212 (Intro to Computer Architecture / Assembly):** Lecture Instructor,
+  Spring 2014 and Fall 2014.
+- **CSCE 146 (Data Structures Using Java):** Lecture Instructor, Summer 2014.
+- **CSCE 101 (Intro to Computing / Java):** Lecture Instructor and Lab TA,
+  Fall 2013.
+- **CSCE 204 (Program Design and Development / Visual Basic):** Lecture
+  Instructor, Spring 2013.
+- **CSCE 145 (Algorithmic Design / Java):** Lab TA, Fall 2012.
 
-**REU Program Coordinator, Research Experience for Undergraduates at USC, Aug 2011 - Aug 2013**
+### Research Assistant, CIAE, USC (Aug 2011 – Dec 2014)
 
-- Coordinated summer housing and activities for 10 undergraduate participants
-- Guided participants through all steps of creating and submitting an academic paper
-- Offered proofreading and implementation advice on 10 papers from 7 different subareas
+- Conducted Quantum Complexity Theory research at the Center for Information
+  Assurance Engineering, advised by Dr. Stephen A. Fenner, studying quantum
+  algorithms, entanglement in two-party game theory, and mutually unbiased bases
+  for quantum key distribution.
+- Extended a C web application for analyzing and graphing lambda closure
+  functions, including a LaTeX formula parser.
 
-**Undergraduate Research Assistant, MLEG Lab at USC, Jun 2010 - Aug 2011**
+### REU Program Coordinator, University of South Carolina (Aug 2011 – Aug 2013)
 
-- Created SMEE, the Sorting Motif Extraction Engine, a biomedical text analysis service using Python for Natural Language Processing and Django web framework
+- Coordinated summer housing and activities for 10 undergraduate researchers.
+- Guided participants through drafting, revising, and submitting 10 academic
+  papers across 7 CS subareas.
 
-**Linux System Administrator, EMR Technical Solutions, Feb 2010 - Jun 2010**
+### Undergraduate Research Assistant, MLEG Lab, USC (Jun 2010 – Aug 2011)
 
-- Setup various server applications on three Linux servers
-- Managed security on servers, including detection / elimination of prior intrusion
+- Built SMEE (Sorting Motif Extraction Engine), a biomedical text analysis web
+  service using Python, NLP, and Django.
 
-**Network Administrator, Wave Communications / Durocom / Volaris Online, June 1995 - Sept 2002**
+## Independent Projects
 
-- Lead the building of what quickly became a 3000-4000 customer Internet provider
-- Maintained 14 high volume servers running multiple operating systems
-- Participated in a 24-hour emergency response on call rotation
-- Supervised a team of 20-40 technical support representatives
-- Ultimately shared primary responsibility for a $10-million regional ISP with a co-administrator, which was acquired by a super-regional provider and then by Earthlink
+Full list and write-ups on the [Projects](/projects/) page.
 
-**Database Administrator, Doulos Productions, Apr 1992 - Nov 1996**
+- **Apple Ecosystem Apps:** Built and published sites for five native apps
+  ([Training Max](https://training-max.cawthorne.dev/),
+  [Miles Left](https://miles-left.cawthorne.dev/),
+  [MuxChat](https://muxchat.cawthorne.dev/),
+  [My Photo Puzzles](https://my-photo-puzzles.cawthorne.dev/), and
+  [MyPomo](https://mypomo.cawthorne.dev/)) across iOS, iPadOS, macOS, and
+  watchOS.
+- **[mdp](https://github.com/llcawthorne/mdp):** Multiplatform Markdown preview
+  CLI in Rust with GitHub-flavored rendering, Mermaid, LaTeX, live-reloading
+  preview server, and PDF/EPUB export.
 
-- Created and managed a 100,000 record relational database
-- Managed a VM386 based dumb terminal multiuser system
+## Education
 
-## Technology Applications and Expertise
+- **Master of Engineering, Computer Science**, University of South Carolina,
+  Columbia, SC (Dec 2014); Specialization: Information Security
+- **B.S., Computer Science** (Minor: Mathematics), University of South Carolina,
+  Columbia, SC (Aug 2011)
+- **A.S., High Honors**, Midlands Technical College, Columbia, SC (May 2009)
 
-**Current Focus:** OSGi, Angular, Microsoft SQL Server, AWS, HashiCorp Vault, HashiCorp Consul, HashiCorp Nomad, AI-assisted development (GitHub Copilot, Cursor, Claude Code)
+## Technical Skills
 
-**Specialized Skills:** Java EE, EJB2, EJB3, JSP, JSTL, JSF, RichFaces, JTA, JPA, Layered Architectures, Agile Development, Information Security, User Testing, Full-stack Web Development, Version Control, Web Design
+- **Current Production & Cloud:** Java (up to Java 25), OSGi, Angular,
+  TypeScript, Microsoft SQL Server, Oracle, PL/SQL, AWS, HashiCorp Vault,
+  Consul, Nomad
+- **AI-Assisted Development:** GitHub Copilot, Cursor, Claude Code
+- **Additional Languages & Personal Projects:** Rust, Swift (iOS, macOS,
+  watchOS), Go, Kotlin, Python (Django), Ruby (Rails), Haskell, Elixir, C, Shell
+  Scripting, Awk
+- **Enterprise & Legacy:** Java EE (5–7), EJB2/3, JPA, JTA, JSF, JSP/JSTL,
+  Oracle WebLogic (10.3–12), GlassFish 4, Oracle 9i–11g, HTML5, CSS3,
+  JavaScript, jQuery, XML/XSLT, Perl
+- **Tools & Environments:** Git, Neovim, IntelliJ IDEA, Linux, macOS, Unix,
+  Selenium, Subversion
 
-**Markup/Programming:** Java, Python/Django, JavaScript, JQuery, Ruby/Rails, XHTML, HTML5, CSS, CSS3, XML, XSLT, Perl, Awk, PL/SQL, Shell Scripting
+## Certifications & Awards
 
-**Applications:** Eclipse, IntelliJ, Microsoft Office, HP Fortify Security Scanner, Google Drive, Vim, Oracle 9i-11g, Selenium, Git, Subversion, WebLogic 10.3 - 12, Glassfish 4
-
-**OS/Environments:** Mac, Linux, Unix, Ubuntu, Windows
-
-## Certifications
-
-**CNSS 4011**, National Training Standard for INFOSEC Professionals
-
-## Awards
-
-- **Presidential Graduate Fellowship**, University of South Carolina, Aug 2012 - Apr 2014
-- **Magellan Scholarship Winner**, competitive research funding, Jan 2011 - Aug 2011
-- **Outstanding Senior Award**, University of South Carolina, Apr 2011
-- **IBM Master the Mainframe Competition**, winner Parts 1 and 2, Dec 2010
-- **ΥΠE Scholarship Winner**, competitive scholarship, Aug 2010
+- **CNSS 4011**, National Training Standard for INFOSEC Professionals
+- **Presidential Graduate Fellowship**, University of South Carolina (Aug 2012 –
+  Apr 2014)
+- **Magellan Scholarship Winner**, competitive research funding (Jan 2011 –
+  Aug 2011)
+- **Outstanding Senior Award**, University of South Carolina (Apr 2011)
+- **IBM Master the Mainframe Competition**, Winner Parts 1 and 2 (Dec 2010)
+- **ΥΠΕ Scholarship Winner**, competitive scholarship (Aug 2010)
 
 ## Societies
 
@@ -113,4 +148,4 @@ Minor: Mathematics
 - GCC, Gamecock Cybersecurity Club
 - [SLC](https://www.starscomputingcorps.org/corps), STARS Leadership Corps
 - ColaLUG, Columbia Linux Users Group
-- Upsilon Pi Epsilon (ΥΠE) and Phi Theta Kappa (ΦΘK) Honor Societies
+- Upsilon Pi Epsilon (ΥΠΕ) and Phi Theta Kappa (ΦΘΚ) Honor Societies
