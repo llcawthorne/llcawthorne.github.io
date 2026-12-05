@@ -23,7 +23,7 @@ and tuning legacy Java EE and Oracle platforms.
   Subrosource Classic (Java EE / Oracle) and contributor on its ground-up
   replacement (OSGi backend moving from Java 11 to Java 25, Angular frontend,
   Microsoft SQL Server, AWS, and HashiCorp Vault, Consul, and Nomad).
-- Use AI-assisted development tools (GitHub Copilot, Cursor, Claude Code) day to
+- Use AI-assisted development tools (Claude Code, Cursor, GitHub Copilot) day to
   day for implementation and debugging.
 - Independently designed, wrote, and tuned a large PL/SQL package, diving into
   Oracle internals to resolve performance issues.
@@ -32,8 +32,8 @@ and tuning legacy Java EE and Oracle platforms.
 - Maintain Subrosource Classic with yearly security patches and vulnerability
   remediation; upgraded production stacks from WebLogic 10.3 to 12 and Java 1.6
   to 1.8.
-- Built an internal import-debugging web app (Java EE 7, JDK 8, GlassFish 4.1,
-  Vaadin GWT, Oracle 11g) and ran an 80,000-claim customer onboarding migration
+- Built an internal support web app (Java EE 7, JDK 8, GlassFish 4.1, Vaadin
+  GWT, Oracle 11g) and ran an 80,000-claim customer onboarding migration
   (500,000+ relational rows) using awk scripts, C#, and custom PL/SQL.
 
 ### Linux System Administrator, EMR Technical Solutions (Feb 2010 – Jun 2010)
@@ -68,12 +68,11 @@ and tuning legacy Java EE and Oracle platforms.
   Instructor, Spring 2013.
 - **CSCE 145 (Algorithmic Design / Java):** Lab TA, Fall 2012.
 
-### Research Assistant, CIAE, USC (Aug 2011 – Dec 2014)
+### Research Assistant, University of South Carolina (Aug 2011 – Dec 2014)
 
-- Conducted Quantum Complexity Theory research at the Center for Information
-  Assurance Engineering, advised by Dr. Stephen A. Fenner, studying quantum
-  algorithms, entanglement in two-party game theory, and mutually unbiased bases
-  for quantum key distribution.
+- Conducted Quantum Complexity Theory research advised by Dr. Stephen A. Fenner,
+  studying quantum algorithms, entanglement in two-party game theory, and
+  mutually unbiased bases for quantum key distribution.
 - Extended a C web application for analyzing and graphing lambda closure
   functions, including a LaTeX formula parser.
 
@@ -105,41 +104,27 @@ page.
 ## Education
 
 - **Master of Engineering, Computer Science**, University of South Carolina,
-  Columbia, SC (Dec 2014); Specialization: Information Security
+  Columbia, SC (Dec 2014). Specialization: Information Security; Presidential
+  Graduate Fellowship.
 - **B.S., Computer Science** (Minor: Mathematics), University of South Carolina,
-  Columbia, SC (Aug 2011)
-- **A.S., High Honors**, Midlands Technical College, Columbia, SC (May 2009)
+  Columbia, SC (Aug 2011). Outstanding Senior Award; Magellan Scholarship;
+  Upsilon Pi Epsilon (ΥΠΕ) Honor Society and Scholarship.
+- **A.S., High Honors**, Midlands Technical College, Columbia, SC (May 2009).
+  Phi Theta Kappa (ΦΘΚ) Honor Society.
 
 ## Technical Skills
 
-- **Current Production & Cloud:** Java (up to Java 25), OSGi, Angular,
-  TypeScript, Microsoft SQL Server, Oracle, PL/SQL, AWS, HashiCorp Vault,
-  Consul, Nomad
-- **AI-Assisted Development:** GitHub Copilot, Cursor, Claude Code
+- **Current Production & Cloud:** Java (up to Java 25), OSGi,
+  Angular/JavaScript, TypeScript, Microsoft SQL Server, Oracle, PL/SQL, AWS,
+  HashiCorp Vault, Consul, Nomad
+- **AI-Assisted Development:** Claude Code, Cursor, Google Gemini (personal
+  projects), GitHub Copilot
 - **Additional Languages & Personal Projects:** Rust, Swift (iOS, macOS,
   watchOS), Go, Kotlin, Python (Django), Ruby (Rails), Haskell, Elixir, C, Shell
-  Scripting, Awk
+  Scripting
 - **Enterprise & Legacy:** Java EE (5–7), EJB2/3, JPA, JTA, JSF, JSP/JSTL,
   Oracle WebLogic (10.3–12), GlassFish 4, Oracle 9i–11g, HTML5, CSS3,
-  JavaScript, jQuery, XML/XSLT, Perl
-- **Tools & Environments:** Git, Neovim, IntelliJ IDEA, Linux, macOS, Unix,
-  Selenium, Subversion
-
-## Certifications & Awards
-
-- **CNSS 4011**, National Training Standard for INFOSEC Professionals
-- **Presidential Graduate Fellowship**, University of South Carolina (Aug 2012 –
-  Apr 2014)
-- **Magellan Scholarship Winner**, competitive research funding (Jan 2011 –
-  Aug 2011)
-- **Outstanding Senior Award**, University of South Carolina (Apr 2011)
-- **IBM Master the Mainframe Competition**, Winner Parts 1 and 2 (Dec 2010)
-- **ΥΠΕ Scholarship Winner**, competitive scholarship (Aug 2010)
-
-## Societies
-
-- [ACM](https://www.acm.org/), Association for Computing Machinery
-- GCC, Gamecock Cybersecurity Club
-- [SLC](https://www.starscomputingcorps.org/corps), STARS Leadership Corps
-- ColaLUG, Columbia Linux Users Group
-- Upsilon Pi Epsilon (ΥΠΕ) and Phi Theta Kappa (ΦΘΚ) Honor Societies
+  JavaScript/jQuery, XML/XSLT, Perl, Awk
+- **Tools & Environments:** Git, Neovim, IntelliJ IDEA, Linux
+  (ArchLinux/Omarchy/Ubuntu), macOS, Unix (Solaris, a long time ago), Selenium,
+  Subversion
