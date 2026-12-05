@@ -96,6 +96,11 @@ buildExpired = false
   weight = 30
 
 [[menu.main]]
+  name = "Projects"
+  url = "/projects/"
+  weight = 35
+
+[[menu.main]]
   name = "Resume"
   url = "/resume/"
   weight = 40
