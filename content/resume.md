@@ -120,8 +120,8 @@ page.
 - **AI-Assisted Development:** Claude Code, Cursor, Google Gemini (personal
   projects), GitHub Copilot
 - **Additional Languages & Personal Projects:** Rust, Swift (iOS, macOS,
-  watchOS), Go, Kotlin, Python (Django), Ruby (Rails), Haskell, Elixir, C, Shell
-  Scripting
+  watchOS), Go, Kotlin, Python (Django), C, Shell Scripting
+- **Functional Study:** Haskell, Elixir, Clojure, Scheme
 - **Enterprise & Legacy:** Java EE (5–7), EJB2/3, JPA, JTA, JSF, JSP/JSTL,
   Oracle WebLogic (10.3–12), GlassFish 4, Oracle 9i–11g, HTML5, CSS3,
   JavaScript/jQuery, XML/XSLT, Perl, Awk
