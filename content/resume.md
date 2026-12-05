@@ -9,37 +9,33 @@ ShowToc: false
 [GitHub](https://github.com/llcawthorne) ·
 [LinkedIn](https://www.linkedin.com/in/llcawthorne) · [Projects](/projects/)
 
-Senior software developer and technical lead with over a decade of enterprise
-engineering experience, university-level computer science teaching, and early
-career roots in ISP operations and Linux administration. Comfortable shipping in
-modern AI-assisted workflows and cloud-backed architectures, as well as owning,
-securing, and performance-tuning long-lived Java EE and Oracle systems.
+Senior software developer and technical lead with over a decade on enterprise
+Java systems, prior university computer science teaching, and early career roots
+in ISP operations and Linux administration. Experienced across modern
+AI-assisted workflows and AWS/Angular/Java 25 development as well as maintaining
+and tuning legacy Java EE and Oracle platforms.
 
 ## Professional Experience
 
 ### Senior Software Developer & Technical Lead, EXL (Jan 2015 – Present)
 
-- **Platform Lead & Modernization:** Over a decade on the Subrosource insurance
-  platform, serving as platform lead for Subrosource Classic (Java EE / Oracle)
-  while contributing to its ground-up replacement on an OSGi backend (Java 11 to
-  Java 25), Angular frontend, Microsoft SQL Server, AWS, and HashiCorp tooling
-  (Vault, Consul, Nomad) ahead of customer migration.
-- **AI-Assisted Engineering:** Integrate AI coding tools (GitHub Copilot,
-  Cursor, Claude Code) into daily development, debugging, and refactoring
-  workflows.
-- **Oracle & PL/SQL Performance Tuning:** Independently designed, implemented,
-  and tuned a large PL/SQL package, diving into Oracle internals to eliminate
-  production bottlenecks.
-- **Agile Team Leadership & Testing:** Took a leading role in a seven-developer
-  agile team and researched automated unit, integration, and acceptance testing
-  strategies to support team growth.
-- **Security & Legacy Platform Operations:** Maintain Subrosource Classic with
-  annual security patching and vulnerability remediation; upgraded production
-  stacks across WebLogic 10.3 to 12 and Java 1.6 to 1.8.
-- **Support Tooling & Data Migrations:** Built an internal import-debugging web
-  app (Java EE 7, JDK 8, GlassFish 4.1, Vaadin GWT, Oracle 11g) and led an
-  80,000-claim customer onboarding migration (500,000+ relational rows) using
-  awk scripts, C#, and custom PL/SQL.
+- Over a decade on the Subrosource insurance platform: platform lead for
+  Subrosource Classic (Java EE / Oracle) and contributor on its ground-up
+  replacement (OSGi backend moving from Java 11 to Java 25, Angular frontend,
+  Microsoft SQL Server, AWS, and HashiCorp Vault, Consul, and Nomad) ahead of
+  customer migration.
+- Use AI-assisted development tools (GitHub Copilot, Cursor, Claude Code) day to
+  day for implementation and debugging.
+- Independently designed, wrote, and tuned a large PL/SQL package, diving into
+  Oracle internals to resolve performance issues.
+- Took a leading role in a seven-developer agile team and researched automated
+  unit, integration, and acceptance testing to ease team growth pains.
+- Maintain Subrosource Classic with yearly security patches and vulnerability
+  remediation; upgraded production stacks from WebLogic 10.3 to 12 and Java 1.6
+  to 1.8.
+- Built an internal import-debugging web app (Java EE 7, JDK 8, GlassFish 4.1,
+  Vaadin GWT, Oracle 11g) and ran an 80,000-claim customer onboarding migration
+  (500,000+ relational rows) using awk scripts, C#, and custom PL/SQL.
 
 ### Linux System Administrator, EMR Technical Solutions (Feb 2010 – Jun 2010)
 
@@ -85,28 +81,27 @@ securing, and performance-tuning long-lived Java EE and Oracle systems.
 ### REU Program Coordinator, University of South Carolina (Aug 2011 – Aug 2013)
 
 - Coordinated summer housing and activities for 10 undergraduate researchers.
-- Guided participants through drafting, revising, and submitting 10 academic
-  papers across 7 CS subareas.
+- Guided participants through writing and submitting 10 academic papers across 7
+  CS subareas.
 
 ### Undergraduate Research Assistant, MLEG Lab, USC (Jun 2010 – Aug 2011)
 
 - Built SMEE (Sorting Motif Extraction Engine), a biomedical text analysis web
   service using Python, NLP, and Django.
 
-## Independent Projects
+## Personal Projects
 
-Full list and write-ups on the [Projects](/projects/) page.
+A few hobby projects outside of work; full list on the [Projects](/projects/)
+page.
 
-- **Apple Ecosystem Apps:** Built and published sites for five native apps
+- **Hobby iOS & macOS Apps:** Small personal apps built for everyday use
   ([Training Max](https://training-max.cawthorne.dev/),
   [Miles Left](https://miles-left.cawthorne.dev/),
   [MuxChat](https://muxchat.cawthorne.dev/),
   [My Photo Puzzles](https://my-photo-puzzles.cawthorne.dev/), and
-  [MyPomo](https://mypomo.cawthorne.dev/)) across iOS, iPadOS, macOS, and
-  watchOS.
-- **[mdp](https://github.com/llcawthorne/mdp):** Multiplatform Markdown preview
-  CLI in Rust with GitHub-flavored rendering, Mermaid, LaTeX, live-reloading
-  preview server, and PDF/EPUB export.
+  [MyPomo](https://mypomo.cawthorne.dev/)).
+- **[mdp](https://github.com/llcawthorne/mdp):** Rust Markdown preview CLI with
+  GitHub-flavored rendering, Mermaid, LaTeX, live reload, and PDF/EPUB export.
 
 ## Education
 
