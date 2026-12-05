@@ -22,8 +22,7 @@ and tuning legacy Java EE and Oracle platforms.
 - Over a decade on the Subrosource insurance platform: platform lead for
   Subrosource Classic (Java EE / Oracle) and contributor on its ground-up
   replacement (OSGi backend moving from Java 11 to Java 25, Angular frontend,
-  Microsoft SQL Server, AWS, and HashiCorp Vault, Consul, and Nomad) ahead of
-  customer migration.
+  Microsoft SQL Server, AWS, and HashiCorp Vault, Consul, and Nomad).
 - Use AI-assisted development tools (GitHub Copilot, Cursor, Claude Code) day to
   day for implementation and debugging.
 - Independently designed, wrote, and tuned a large PL/SQL package, diving into
